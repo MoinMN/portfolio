@@ -3,7 +3,7 @@ import BASE_URL from "../config/BackendURL";
 
 export const GetProject = async () => {
   try {
-    const response = await axios.get(`${BASE_URL}/project/get`);
+    const response = await axios.get(`${BASE_URL}/project`);
     return response.data.projects;
   } catch (error) {
     console.log('Error While Getting Projects info!\nError => ', error);
@@ -22,7 +22,7 @@ export const AddProject = async (data) => {
   });
 
   try {
-    const response = await axios.post(`${BASE_URL}/project/add`, formData, {
+    const response = await axios.post(`${BASE_URL}/project`, formData, {
       withCredentials: true,
       headers: { 'Content-Type': 'multipart/form-data' }
     });
@@ -46,7 +46,7 @@ export const UpdateProject = async (data) => {
   });
 
   try {
-    const response = await axios.post(`${BASE_URL}/project/update`, formData, {
+    const response = await axios.put(`${BASE_URL}/project`, formData, {
       withCredentials: true,
       headers: { 'Content-Type': 'multipart/form-data' }
     });
@@ -60,7 +60,7 @@ export const UpdateProject = async (data) => {
 
 export const DeleteProject = async (id) => {
   try {
-    const response = await axios.post(`${BASE_URL}/project/delete`, { id }, { withCredentials: true });
+    const response = await axios.delete(`${BASE_URL}/project/delete?id=${id}`, { withCredentials: true });
     if (response?.data?.message) return { message: response.data.message }
   } catch (error) {
     console.log('Error While Deleting Project info!\nError => ', error);

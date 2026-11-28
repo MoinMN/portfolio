@@ -13,9 +13,9 @@ export const Get = async (req, res) => {
 
 export const Delete = async (req, res) => {
   try {
-    const { _id } = req.body;
-    if (!_id) return res.status(404).json({ message: "Internal Server Error!" });
-
+    const { _id } = req.query;
+    if (!_id) return res.status(400).json({ message: "Id didn't received in backend!" });
+    
     const response = await Contact.findByIdAndDelete(_id);
     if (response !== null) {
       return res.status(200).json({ message: "Contact Data Deleted Successfully!" });

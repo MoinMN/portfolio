@@ -3,7 +3,7 @@ import BASE_URL from "../config/BackendURL";
 
 export const GetAboutMe = async () => {
   try {
-    const response = await axios.get(`${BASE_URL}/aboutme/get`);
+    const response = await axios.get(`${BASE_URL}/aboutme`);
     return response.data;
   } catch (error) {
     console.log('Error While Getting About me info!\nError => ', error);
@@ -14,7 +14,7 @@ export const GetAboutMe = async () => {
 
 export const UpdateAboutMe = async (data) => {
   try {
-    const response = await axios.post(`${BASE_URL}/aboutme/update`, data, { withCredentials: true });
+    const response = await axios.post(`${BASE_URL}/aboutme`, data, { withCredentials: true });
     if (response?.data?.message) return { message: response.data.message }
   } catch (error) {
     console.log('Error While Updating About me info!\nError => ', error);

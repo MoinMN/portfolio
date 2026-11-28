@@ -3,7 +3,7 @@ import BASE_URL from "../config/BackendURL";
 
 export const GetServices = async () => {
   try {
-    const response = await axios.get(`${BASE_URL}/service/get`);
+    const response = await axios.get(`${BASE_URL}/service`);
     return response?.data?.services;
   } catch (error) {
     console.log('Error While Getting Services info!\nError => ', error);
@@ -12,7 +12,7 @@ export const GetServices = async () => {
 
 export const AddService = async (data) => {
   try {
-    const response = await axios.post(`${BASE_URL}/service/add`, data, { withCredentials: true });
+    const response = await axios.post(`${BASE_URL}/service`, data, { withCredentials: true });
     if (response?.data?.message) return { message: response.data.message }
   } catch (error) {
     console.log('Error While Adding Service info!\nError => ', error);
@@ -23,7 +23,7 @@ export const AddService = async (data) => {
 
 export const UpdateService = async (data) => {
   try {
-    const response = await axios.post(`${BASE_URL}/service/update`, data, { withCredentials: true });
+    const response = await axios.put(`${BASE_URL}/service`, data, { withCredentials: true });
     if (response?.data?.message) return { message: response.data.message }
   } catch (error) {
     console.log('Error While Updating Service info!\nError => ', error);
@@ -34,7 +34,7 @@ export const UpdateService = async (data) => {
 
 export const DeleteService = async (id) => {
   try {
-    const response = await axios.post(`${BASE_URL}/service/delete`, { id }, { withCredentials: true });
+    const response = await axios.delete(`${BASE_URL}/service?id=${id}`, { withCredentials: true });
     if (response?.data?.message) return { message: response.data.message }
   } catch (error) {
     console.log('Error While Deleting Service info!\nError => ', error);

@@ -102,7 +102,7 @@ export const Update = async (req, res) => {
 
 export const Delete = async (req, res) => {
   try {
-    const { id } = req.body;
+    const { id } = req.query;
     if (!id) {
       return res.status(400).json({ message: "ID didn't received!" });
     }

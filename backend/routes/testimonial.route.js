@@ -7,18 +7,18 @@ const router = Router();
 import { Get, Add, Delete, Update, ToggleApprove, SaveVerificationCode, VerifyCode, GetApprove } from "../controller/testimonial.controller.js";
 
 // get all
-router.get('/get', AuthMiddleware, Get);
+router.get('/', AuthMiddleware, Get);
 // add email
-router.post('/add', AuthMiddleware, Add);
+router.post('/', AuthMiddleware, Add);
 // delete testimonial
-router.delete('/delete', AuthMiddleware, Delete);
+router.delete('/', AuthMiddleware, Delete);
 // toogle approved or reject
 router.put('/toggleapprove', AuthMiddleware, ToggleApprove);
 
 // for clients
 router.get('/get/approve', GetApprove);
 router.put('/send-verification-code', SaveVerificationCode);
-router.put('/update', Update);
+router.put('/', Update);
 router.put('/verify', VerifyCode);
 
 export default router;

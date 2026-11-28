@@ -4,7 +4,7 @@ import BASE_URL from "../config/BackendURL";
 // for admin
 export const GetTestimonial = async () => {
   try {
-    const response = await axios.get(`${BASE_URL}/testimonial/get`, { withCredentials: true });
+    const response = await axios.get(`${BASE_URL}/testimonial`, { withCredentials: true });
     return response.data;
   } catch (error) {
     console.log('Error While Getting Testimonial info!\nError => ', error);
@@ -14,7 +14,7 @@ export const GetTestimonial = async () => {
 // for public
 export const GetApprovedTestimonial = async () => {
   try {
-    const response = await axios.get(`${BASE_URL}/testimonial/get/approve`);
+    const response = await axios.get(`${BASE_URL}/testimonial/approve`);
     return response.data;
   } catch (error) {
     console.log('Error While Getting Testimonial info!\nError => ', error);
@@ -25,7 +25,7 @@ export const GetApprovedTestimonial = async () => {
 export const AddTestimonial = async (email, sendMail) => {
   try {
     if (!email) return { message: "Email Required!" }
-    const response = await axios.post(`${BASE_URL}/testimonial/add`, { email, sendMail }, { withCredentials: true });
+    const response = await axios.post(`${BASE_URL}/testimonial`, { email, sendMail }, { withCredentials: true });
     if (response?.data?.message) return { message: response.data.message }
   } catch (error) {
     console.log('Error While Adding Testimonial Info!\nError => ', error);
@@ -38,7 +38,7 @@ export const AddTestimonial = async (email, sendMail) => {
 export const DeleteTestimonial = async (_id) => {
   try {
     if (!_id) throw new Error("Id Required!");
-    const response = await axios.delete(`${BASE_URL}/testimonial/delete?_id=${_id}`, { withCredentials: true });
+    const response = await axios.delete(`${BASE_URL}/testimonial?_id=${_id}`, { withCredentials: true });
     if (response?.data?.message) return { message: response.data.message }
   } catch (error) {
     console.log('Error While Deleting Testimonial Info!\nError => ', error);
@@ -78,7 +78,7 @@ export const UpdateTestimonial = async (data) => {
   });
   try {
     if (!data) throw new Error("All Fields Required!");
-    const response = await axios.put(`${BASE_URL}/testimonial/update`, formData);
+    const response = await axios.put(`${BASE_URL}/testimonial`, formData);
     return { status: response.status, message: response.data.message }
   } catch (error) {
     console.log('Error While Updating Testimonial Info!\nError => ', error);

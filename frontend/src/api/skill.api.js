@@ -3,7 +3,7 @@ import BASE_URL from "../config/BackendURL";
 
 export const GetSkill = async () => {
   try {
-    const response = await axios.get(`${BASE_URL}/skill/get`);
+    const response = await axios.get(`${BASE_URL}/skill`);
     return response.data.skills;
   } catch (error) {
     console.log('Error While Getting Skills info!\nError => ', error);
@@ -12,7 +12,7 @@ export const GetSkill = async () => {
 
 export const AddSkill = async (data) => {
   try {
-    const response = await axios.post(`${BASE_URL}/skill/add`, data, { withCredentials: true });
+    const response = await axios.post(`${BASE_URL}/skill`, data, { withCredentials: true });
     if (response?.data?.message) return { message: response.data.message }
   } catch (error) {
     console.log('Error While Adding Skill info!\nError => ', error);
@@ -23,7 +23,7 @@ export const AddSkill = async (data) => {
 
 export const UpdateSkill = async (data) => {
   try {
-    const response = await axios.post(`${BASE_URL}/skill/update`, data, { withCredentials: true });
+    const response = await axios.put(`${BASE_URL}/skill`, data, { withCredentials: true });
     if (response?.data?.message) return { message: response.data.message }
   } catch (error) {
     console.log('Error While Updating Skill info!\nError => ', error);
@@ -34,7 +34,7 @@ export const UpdateSkill = async (data) => {
 
 export const DeleteSkill = async (id) => {
   try {
-    const response = await axios.post(`${BASE_URL}/skill/delete`, { id }, { withCredentials: true });
+    const response = await axios.delete(`${BASE_URL}/skill?id=${id}`, { withCredentials: true });
     if (response?.data?.message) return { message: response.data.message }
   } catch (error) {
     console.log('Error While Deleting Skill info!\nError => ', error);

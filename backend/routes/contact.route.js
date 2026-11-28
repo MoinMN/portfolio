@@ -7,11 +7,11 @@ import { Get, Delete, Add } from "../controller/contact.controller.js";
 import AuthMiddleware from "../middleware/auth.middleware.js";
 
 
-router.get('/get', AuthMiddleware, Get);
+router.get('/', AuthMiddleware, Get);
 
-router.post('/delete', AuthMiddleware, Delete);
+router.delete('/', AuthMiddleware, Delete);
 
-router.post('/add', Add);
+router.post('/', Add);
 
 
 export default router;
