@@ -31,13 +31,13 @@ import TestimonialRoute from './routes/testimonial.route.js';
 import ContactRoute from './routes/contact.route.js';
 
 // use routes 
-app.use('/auth', AuthRoute);
-app.use('/aboutme', AboutMeRoute);
-app.use('/service', ServiceRoute);
-app.use('/skill', SkillRoute);
-app.use('/project', ProjectRoute);
-app.use('/testimonial', TestimonialRoute);
-app.use('/contact', ContactRoute);
+app.use('/api/auth', AuthRoute);
+app.use('/api/aboutme', AboutMeRoute);
+app.use('/api/service', ServiceRoute);
+app.use('/api/skill', SkillRoute);
+app.use('/api/project', ProjectRoute);
+app.use('/api/testimonial', TestimonialRoute);
+app.use('/api/contact', ContactRoute);
 
 
 app.listen(PORT, () => console.log(`Backend Running http://localhost:${PORT}`))
